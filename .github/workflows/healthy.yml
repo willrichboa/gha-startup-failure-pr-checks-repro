@@ -1,0 +1,13 @@
+name: healthy
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  healthy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This check passes."

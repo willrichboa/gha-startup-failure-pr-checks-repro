@@ -1,0 +1,13 @@
+name: pr_check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  call_reusable:
+    # Intentionally points at a branch that does not exist when the PR is opened.
+    # reproduce.sh rewrites OWNER/REPO to the repository it creates.
+    uses: willrichboa/gha-startup-failure-pr-checks-repro/.github/workflows/reusable.yml@reusable-ref
